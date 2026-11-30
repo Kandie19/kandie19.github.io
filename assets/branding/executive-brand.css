@@ -1,0 +1,11 @@
+/* Executive AEGIS identity: independent of portfolio navigation and personal identity. */
+:root{--aegis-executive-navy:#0b1726;--aegis-executive-platinum:#c5cdd5;--aegis-executive-cyan:#00c8e8}
+.cc-brand img,.brand img[src="/assets/branding/aegis-official-emblem.webp"]{object-fit:contain;border-radius:8px}
+.aegis-corporate-caption{color:var(--aegis-executive-platinum);font-weight:750;font-size:.75rem;letter-spacing:.11em;line-height:1.5;overflow-wrap:anywhere}
+.aegis-corporate-tagline{color:var(--aegis-executive-platinum);font-size:.8rem;line-height:1.55}
+.aegis-portfolio-lockup{display:flex;align-items:center;gap:16px;padding:16px 0;margin:0 0 14px;max-width:100%;border-bottom:1px solid rgba(197,205,213,.2)}
+.aegis-portfolio-lockup>img{width:72px;height:72px;object-fit:contain;flex:0 0 auto;border-radius:10px}
+.aegis-portfolio-lockup>div{min-width:0}
+.aegis-portfolio-lockup>div>img{width:min(224px,100%);height:auto;display:block}
+.aegis-portfolio-lockup p{margin:5px 0 0}
+@media(max-width:480px){.aegis-portfolio-lockup{gap:10px}.aegis-portfolio-lockup>img{width:52px;height:52px}}
