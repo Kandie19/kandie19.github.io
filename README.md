@@ -57,7 +57,7 @@ The primary landing experience provides a concise executive view of:
 - Professional identity
 - Engineering focus
 - Selected work
-- AEGIS Security Platform
+- A.E.G.I.S. OS
 - Core expertise
 - Technology landscape
 - Current engineering activity
@@ -75,9 +75,13 @@ A structured view of the engineering disciplines I work across, including softwa
 
 A curated view of projects and previous engineering work. The goal is not to overwhelm visitors with every commit, but to provide enough context to understand the breadth, progression, and practical nature of the work.
 
-### AEGIS Security Platform
+### A.E.G.I.S. OS
 
-A high-level presentation of **AEGIS Security Platform**, an AI-enabled security and intelligence initiative I am building.
+A high-level presentation of **A.E.G.I.S. OS — The Autonomous Security Operating System**, the flagship technology of **AEGIS Guardian Technologies Limited**, where I serve as Founder and CTO.
+
+**Engineering Intelligence. Governing Autonomy. Securing Tomorrow.**
+
+[Corporate engineering profile](https://github.com/A-E-G-I-S-Security-Platform). Individual capabilities remain subject to engineering qualification and applicable approvals.
 
 The public portfolio intentionally communicates the product's purpose, capabilities, direction, and engineering maturity without publishing proprietary implementation details, sensitive infrastructure information, private operational data, or source code.
 
@@ -234,7 +238,8 @@ kandie19.github.io/
 │
 ├── Kelvin Kandie LOGO.png        # Personal identity mark
 ├── Kelvin Kandie Favicon.png     # Portfolio favicon / identity asset
-├── AEGIS new LOGO.png            # AEGIS product identity
+├── assets/aegis-emblem.webp      # Official AEGIS emblem
+├── assets/aegis-os-wordmark.webp # Official AEGIS OS wordmark
 └── README.md                     # Project documentation
 ```
 

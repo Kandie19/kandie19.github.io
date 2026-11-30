@@ -21,8 +21,12 @@
   ],
   "featuredWork": [
     {
-      "name": "AEGIS Security Platform",
-      "url": "https://kandie19.github.io/aegis.html"
+      "name": "A.E.G.I.S. OS",
+      "url": "https://kandie19.github.io/aegis.html",
+      "publisher": {
+        "name": "AEGIS Guardian Technologies Limited",
+        "url": "https://github.com/A-E-G-I-S-Security-Platform"
+      }
     }
   ]
 }
