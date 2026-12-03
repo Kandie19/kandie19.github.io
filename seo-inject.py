@@ -1,4 +1,5 @@
 from pathlib import Path
+from html import escape
 import json
 import re
 
@@ -53,20 +54,20 @@ def seo_block(filename: str, meta: dict, include_schema: bool) -> str:
     schema_tag = f'<script type="application/ld+json">{schema}</script>\n' if include_schema else ""
     return f'''<!-- PRODUCTION-SEO -->
 <link rel="canonical" href="{BASE}{meta['path']}">
-<meta name="description" content="{meta['description']}">
+<meta name="description" content="{escape(meta['description'], quote=True)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Kelvin Kandie">
 <meta property="og:type" content="{meta['type']}">
 <meta property="og:site_name" content="Kelvin Kandie">
-<meta property="og:title" content="{meta['title']}">
-<meta property="og:description" content="{meta['description']}">
+<meta property="og:title" content="{escape(meta['title'], quote=True)}">
+<meta property="og:description" content="{escape(meta['description'], quote=True)}">
 <meta property="og:url" content="{BASE}{meta['path']}">
 <meta property="og:image" content="{meta['image']}">
 <meta property="og:image:alt" content="Kelvin Kandie — {meta['section']}">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{meta['title']}">
-<meta name="twitter:description" content="{meta['description']}">
+<meta name="twitter:title" content="{escape(meta['title'], quote=True)}">
+<meta name="twitter:description" content="{escape(meta['description'], quote=True)}">
 <meta name="twitter:image" content="{meta['image']}">
 <meta name="twitter:image:alt" content="Kelvin Kandie — {meta['section']}">
 {schema_tag}<!-- /PRODUCTION-SEO -->
@@ -82,11 +83,13 @@ def process_page(filename: str, meta: dict) -> bool:
     if not match:
         return False
     original_head = match.group(1)
-    had_jsonld = bool(re.search(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>', original_head, flags=re.I | re.S))
     head = clean_managed_seo(original_head)
-    head = re.sub(r"<title>.*?</title>", f"<title>{meta['title']}</title>", head, count=1, flags=re.I | re.S)
+    # A managed JSON-LD block was removed during cleanup. Only preserve
+    # independent structured data that actually survives that cleanup.
+    had_jsonld = bool(re.search(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>', head, flags=re.I | re.S))
+    head = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(meta['title'], quote=True)}</title>", head, count=1, flags=re.I | re.S)
     if "<title>" not in head.lower():
-        head = f"<title>{meta['title']}</title>" + head
+        head = f"<title>{escape(meta['title'], quote=True)}</title>" + head
     head = seo_block(filename, meta, include_schema=not had_jsonld) + head
     path.write_text(html[:match.start(1)] + head + html[match.end(1):], encoding="utf-8")
     return True
