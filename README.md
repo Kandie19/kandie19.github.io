@@ -77,7 +77,7 @@ A curated view of projects and previous engineering work. The goal is not to ove
 
 ### A.E.G.I.S. OS
 
-A high-level presentation of **A.E.G.I.S. OS — The Autonomous Security Operating System**, the flagship technology of **AEGIS Guardian Technologies Limited**, where I serve as Founder and CTO.
+A high-level presentation of **A.E.G.I.S. OS — The Autonomous Security Operating System**, the flagship technology of **AEGIS Guardian Technologies Limited**, where I serve as Founder & Chief Executive Officer.
 
 **Engineering Intelligence. Governing Autonomy. Securing Tomorrow.**
 

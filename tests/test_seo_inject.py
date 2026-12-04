@@ -45,7 +45,7 @@ class ExecutiveSEOTests(unittest.TestCase):
             graph = blocks[0]["@graph"]
             person = next(node for node in graph if node["@type"] == "Person")
             org = next(node for node in graph if node["@type"] == "Organization")
-            self.assertEqual(person["jobTitle"], "Founder and Chief Executive Officer")
+            self.assertEqual(person["jobTitle"], "Founder & Chief Executive Officer")
             self.assertEqual(person["worksFor"]["@id"], org["@id"])
             self.assertEqual(org["founder"]["@id"], person["@id"])
 
@@ -73,7 +73,7 @@ class ExecutiveSEOTests(unittest.TestCase):
                 graph = self.schemas(path)[0]["@graph"]
                 person = next(node for node in graph if node["@type"] == "Person")
                 self.assertEqual(person["@id"], SEO.PERSON_ID)
-                self.assertEqual(person["jobTitle"], "Founder and Chief Executive Officer")
+                self.assertEqual(person["jobTitle"], "Founder & Chief Executive Officer")
                 self.assertEqual(person["worksFor"]["@id"], "https://aegisguardian.dev/#organization")
 
     def test_redirect_remains_noindex(self):
